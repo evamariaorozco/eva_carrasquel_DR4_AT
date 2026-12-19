@@ -1,0 +1,28 @@
+@page
+@model AgenciaTurismo.Web.Pages.Pacotes.DeleteModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Excluir pacote";
+    var br = new CultureInfo("pt-BR");
+}
+
+<h1>Excluir pacote</h1>
+
+<div class="alert alert-warning">
+    O pacote vai sair das listas, mas o registro e as @Model.PacoteTuristico.Reservas.Count reserva(s) continuam no banco (exclusão lógica).
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico.Titulo</dd>
+    <dt class="col-sm-3">Data de início</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Preço da diária</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico.Preco.ToString("C", br)</dd>
+</dl>
+
+<form method="post">
+    <input type="hidden" asp-for="PacoteTuristico.Id" />
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-page="./Index" class="btn btn-secondary">Cancelar</a>
+</form>

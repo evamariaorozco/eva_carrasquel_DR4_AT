@@ -1,0 +1,44 @@
+@page
+@model AgenciaTurismo.Web.Pages.CalculadoraModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Calculadora de preços";
+    var br = new CultureInfo("pt-BR");
+}
+
+<h1>Calculadora de preços</h1>
+<p>Desconto de 10% na diária (delegate <code>CalculateDelegate</code>) e valor total da reserva (<code>Func&lt;int, int, decimal&gt;</code>).</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Preco" class="form-label"></label>
+                <input asp-for="Preco" class="form-control" />
+                <span asp-validation-for="Preco" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NumeroDiarias" class="form-label"></label>
+                <input asp-for="NumeroDiarias" class="form-control" />
+                <span asp-validation-for="NumeroDiarias" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+    </div>
+
+    @if (Model.PrecoComDesconto != null)
+    {
+        <div class="col-md-7">
+            <table class="table">
+                <tr><th>Diária informada</th><td>@Model.Preco.ToString("C", br)</td></tr>
+                <tr><th>Diária com 10% de desconto</th><td>@Model.PrecoComDesconto.Value.ToString("C", br)</td></tr>
+                <tr><th>Total (@Model.NumeroDiarias diárias)</th><td>@Model.ValorTotal!.Value.ToString("C", br)</td></tr>
+                <tr><th>Total com desconto</th><td>@Model.ValorTotalComDesconto!.Value.ToString("C", br)</td></tr>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

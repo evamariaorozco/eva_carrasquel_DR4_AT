@@ -1,0 +1,51 @@
+@page
+@model AgenciaTurismo.Web.Pages.CreateClienteModel
+@{
+    ViewData["Title"] = "Cadastrar cliente";
+}
+
+<h1>Cadastrar cliente</h1>
+
+@if (Model.Mensagem != null)
+{
+    <div class="alert alert-success">@Model.Mensagem</div>
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Cliente.Nome" class="form-label"></label>
+                <input asp-for="Cliente.Nome" class="form-control" />
+                <span asp-validation-for="Cliente.Nome" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cliente.Email" class="form-label"></label>
+                <input asp-for="Cliente.Email" class="form-control" />
+                <span asp-validation-for="Cliente.Email" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </form>
+    </div>
+
+    <div class="col-md-7">
+        <h4>Clientes cadastrados</h4>
+        <table class="table table-sm">
+            <thead><tr><th>Nome</th><th>E-mail</th></tr></thead>
+            <tbody>
+                @foreach (var c in Model.Clientes)
+                {
+                    <tr><td>@c.Nome</td><td>@c.Email</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

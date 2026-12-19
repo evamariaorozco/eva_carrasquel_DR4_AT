@@ -1,0 +1,62 @@
+@page
+@model AgenciaTurismo.Web.Pages.CreateReservaModel
+@{
+    ViewData["Title"] = "Nova reserva";
+}
+
+<h1>Nova reserva</h1>
+
+@if (Model.Mensagem != null)
+{
+    <div class="alert alert-success">@Model.Mensagem</div>
+}
+@if (Model.Alerta != null)
+{
+    <div class="alert alert-warning">@Model.Alerta</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Reserva.ClienteId" class="form-label"></label>
+                <select asp-for="Reserva.ClienteId" asp-items="Model.Clientes" class="form-select">
+                    <option value="">-- escolha --</option>
+                </select>
+                <span asp-validation-for="Reserva.ClienteId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Reserva.PacoteTuristicoId" class="form-label"></label>
+                <select asp-for="Reserva.PacoteTuristicoId" asp-items="Model.Pacotes" class="form-select">
+                    <option value="">-- escolha --</option>
+                </select>
+                <span asp-validation-for="Reserva.PacoteTuristicoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Reserva.Observacao" class="form-label"></label>
+                <textarea asp-for="Reserva.Observacao" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Reserva.Observacao" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Reservar</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <h5>Log em memória</h5>
+        <ul class="small">
+            @foreach (var linha in Model.Logs)
+            {
+                <li>@linha</li>
+            }
+        </ul>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

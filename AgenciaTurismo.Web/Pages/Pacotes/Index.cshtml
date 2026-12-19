@@ -1,0 +1,60 @@
+@page
+@model AgenciaTurismo.Web.Pages.Pacotes.IndexModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Pacotes turísticos";
+    var br = new CultureInfo("pt-BR");
+}
+
+<h1>Pacotes turísticos</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-success">+ Novo pacote</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].Titulo)</th>
+            <th>Destinos</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].DataInicio)</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].NumeroDiarias)</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].Preco)</th>
+            <th>Vagas</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PacoteTuristico)
+        {
+            var vagas = item.CapacidadeMaxima - item.Reservas.Count;
+            var passado = item.DataInicio.Date <= DateTime.Today;
+            <tr>
+                <td>@item.Titulo</td>
+                <td>@string.Join(", ", item.Destinos.Select(d => $"{d.Nome} ({d.PaisDestino?.Nome})"))</td>
+                <td>@item.DataInicio.ToString("dd/MM/yyyy")</td>
+                <td>@item.NumeroDiarias</td>
+                <td>@item.Preco.ToString("C", br)</td>
+                <td>
+                    @if (passado)
+                    {
+                        <span class="badge bg-secondary">Encerrado</span>
+                    }
+                    else if (vagas <= 0)
+                    {
+                        <span class="badge bg-danger">Lotado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">@vagas de @item.CapacidadeMaxima</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="/PacoteTuristicoDetails" asp-route-id="@item.Id">Detalhes</a> |
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

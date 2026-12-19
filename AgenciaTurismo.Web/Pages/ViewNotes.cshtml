@@ -1,0 +1,51 @@
+@page
+@model AgenciaTurismo.Web.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Notas";
+}
+
+<h1>Notas</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <h4>Nova nota</h4>
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label"></label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Conteudo" class="form-label"></label>
+                <textarea asp-for="Conteudo" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Conteudo" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar nota</button>
+        </form>
+    </div>
+
+    <div class="col-md-7">
+        <h4>Arquivos em wwwroot/files</h4>
+        @if (Model.Arquivos.Count == 0)
+        {
+            <p>Nenhuma nota salva.</p>
+        }
+        <ul>
+            @foreach (var arquivo in Model.Arquivos)
+            {
+                <li><a asp-page="/ViewNotes" asp-route-arquivo="@arquivo">@arquivo</a></li>
+            }
+        </ul>
+
+        @if (Model.ArquivoSelecionado != null)
+        {
+            <h5>@Model.ArquivoSelecionado</h5>
+            @* O @ do Razor codifica o HTML: um <script> na nota aparece como texto *@
+            <pre class="border rounded p-3 bg-light">@Model.ConteudoSelecionado</pre>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

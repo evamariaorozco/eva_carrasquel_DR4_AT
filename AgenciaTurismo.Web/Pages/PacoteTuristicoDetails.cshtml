@@ -1,0 +1,51 @@
+@page "{id:int}"
+@model AgenciaTurismo.Web.Pages.PacoteTuristicoDetailsModel
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Pacote.Titulo;
+    var br = new CultureInfo("pt-BR");
+}
+
+<h1>@Model.Pacote.Titulo</h1>
+<p class="text-muted">Pacote nº @Model.Pacote.Id</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Data de início</dt>
+    <dd class="col-sm-9">@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">Nº de diárias</dt>
+    <dd class="col-sm-9">@Model.Pacote.NumeroDiarias</dd>
+
+    <dt class="col-sm-3">Preço da diária</dt>
+    <dd class="col-sm-9">@Model.Pacote.Preco.ToString("C", br)</dd>
+
+    <dt class="col-sm-3">Capacidade</dt>
+    <dd class="col-sm-9">@Model.Pacote.Reservas.Count de @Model.Pacote.CapacidadeMaxima reservas (@Model.VagasRestantes vagas)</dd>
+
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">
+        @string.Join(", ", Model.Pacote.Destinos.Select(d => $"{d.Nome} ({d.PaisDestino?.Nome})"))
+    </dd>
+</dl>
+
+<h4>Reservas</h4>
+@if (Model.Pacote.Reservas.Count == 0)
+{
+    <p>Nenhuma reserva ainda.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead><tr><th>Cliente</th><th>Data da reserva</th><th>Observação</th></tr></thead>
+        <tbody>
+            @foreach (var r in Model.Pacote.Reservas)
+            {
+                <tr>
+                    <td>@r.Cliente?.Nome</td>
+                    <td>@r.DataReserva.ToString("dd/MM/yyyy")</td>
+                    <td>@r.Observacao</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
